@@ -1,0 +1,18 @@
+//End Goal is - building a todo cli
+
+// $ cargo run -- add Buy milk
+// Added task 1.
+
+// $ cargo run -- add Call grandma
+// Added task 2.
+
+// $ cargo run -- done 1
+// Marked task 1 as done.
+
+// $ cargo run -- list
+// [x] 1: Buy milk
+// [ ] 2: Call grandma
+
+// $ cargo run -- remove 1
+// Removed task 1: Buy milk
+
