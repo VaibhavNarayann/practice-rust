@@ -40,7 +40,7 @@ fn parse_id(arg: Option<&String>) -> Result<u32, String> {
 
 fn parse_command(args: &[String]) -> Result<Command, String> {
     match args.first().map(|s| s.as_str()) {
-        None | Some("List") => Ok(Command::List),
+        None | Some("list") => Ok(Command::List),
         Some("add") => {
             let text = args[1..].join(" ");
             if text.is_empty() {
@@ -49,10 +49,9 @@ fn parse_command(args: &[String]) -> Result<Command, String> {
                 Ok(Command::Add(text))
             }
         }
-
         Some("done") => parse_id(args.get(1)).map(Command::Done),
         Some("remove") => parse_id(args.get(1)).map(Command::Remove),
-        Some("other") => Err(format!("Unknown command 'dance'")),
+        Some(other) => Err(format!("unknown command '{other}'")),
     }
 }
 
