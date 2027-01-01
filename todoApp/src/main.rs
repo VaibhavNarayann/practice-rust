@@ -1,5 +1,3 @@
-
-
 #[derive(Debug)]
 
 struct Task {
@@ -15,38 +13,72 @@ impl Task {
         format!("{}|{}|{}", self.id, self.done, self.text)
     }
 
-
-     fn from_line(line: &str) -> Option<Task> { // here Option<Task> is reutrn type : either some(value) or none if its break. 
+    fn from_line(line: &str) -> Option<Task> {
+        // here Option<Task> is reutrn type : either some(value) or none if its break.
         let mut parts = line.splitn(3, '|');
         let id = parts.next()?.parse().ok()?;
         let done = parts.next()? == "1";
         let text = parts.next()?.to_string();
         Some(Task { id, done, text })
     }
-
 }
 
 #[derive(Debug)]
 
-enum Cmd {
+enum Command {
     Add(String),
-    list,
-    Done(u32), 
-    Remove(u32)
+    List,
+    Done(u32),
+    Remove(u32),
+}
+
+
+fn parse_command(args: &[String]) -> Result<Command, String> {
+    match args.first().map(|s| s.as_str()){
+     None | Some(List) => Ok(Command::List), 
+     Some("add") => {
+         let text = args[1..].join(" "); 
+         if text.is_empty(){ 
+            Err(String::from("usage: todo add <task text>"))
+         } else { 
+            Ok(Command::Add(text))
+         }
+     }
+        
+     Some("remove") => //add parse id  , 
+     Some("done") =>  , 
+     Some("other") => , 
+
+    }
+
+
 }
 
 
 
-fn main() {
-    let task = Task { id: 1, done: false, text: String::from("Buy milk") };
-    let line = task.to_line();
-    println!("{line}");
 
-    println!("{:?}", Task::from_line("2|1|Call grandma"));
-    println!("{:?}", Task::from_line("3|0|Read about A|B testing"));
-    println!("{:?}", Task::from_line("1|1|sleep"));
+
+
+
+
+fn  main() {
+     let examples = [
+        vec!["add", "Buy", "milk"],
+        vec!["list"],
+        vec![],
+        vec!["done", "2"],
+        vec!["done", "two"],
+        vec!["remove"],
+        vec!["dance"],
+    ];
+
+
+    for words in examples {
+        let args: Vec<String> = words.iter().map(|w| w.to_string()).collect(); 
+        println!("{:?} -> {:?}", words, parse_command(&args));
+    }
+
+    
+
+
 }
-
-
-
-
