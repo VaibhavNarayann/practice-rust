@@ -32,37 +32,32 @@ enum Command {
     Remove(u32),
 }
 
-
-fn parse_command(args: &[String]) -> Result<Command, String> {
-    match args.first().map(|s| s.as_str()){
-     None | Some(List) => Ok(Command::List), 
-     Some("add") => {
-         let text = args[1..].join(" "); 
-         if text.is_empty(){ 
-            Err(String::from("usage: todo add <task text>"))
-         } else { 
-            Ok(Command::Add(text))
-         }
-     }
-        
-     Some("remove") => //add parse id  , 
-     Some("done") =>  , 
-     Some("other") => , 
-
-    }
-
-
+fn parse_id(arg: Option<&String>) -> Result<u32, String> {
+    let arg = arg.ok_or(String::from("please give a task number"))?;
+    arg.parse()
+        .map_err(|_| format!("'{arg}' is not a task number"))
 }
 
+fn parse_command(args: &[String]) -> Result<Command, String> {
+    match args.first().map(|s| s.as_str()) {
+        None | Some("List") => Ok(Command::List),
+        Some("add") => {
+            let text = args[1..].join(" ");
+            if text.is_empty() {
+                Err(String::from("usage: todo add <task text>"))
+            } else {
+                Ok(Command::Add(text))
+            }
+        }
 
+        Some("done") => parse_id(args.get(1)).map(Command::Done),
+        Some("remove") => parse_id(args.get(1)).map(Command::Remove),
+        Some("other") => Err(format!("Unknown command 'dance'")),
+    }
+}
 
-
-
-
-
-
-fn  main() {
-     let examples = [
+fn main() {
+    let examples = [
         vec!["add", "Buy", "milk"],
         vec!["list"],
         vec![],
@@ -72,13 +67,8 @@ fn  main() {
         vec!["dance"],
     ];
 
-
     for words in examples {
-        let args: Vec<String> = words.iter().map(|w| w.to_string()).collect(); 
+        let args: Vec<String> = words.iter().map(|w| w.to_string()).collect();
         println!("{:?} -> {:?}", words, parse_command(&args));
     }
-
-    
-
-
 }
