@@ -55,19 +55,39 @@ fn parse_command(args: &[String]) -> Result<Command, String> {
     }
 }
 
-fn main() {
-    let examples = [
-        vec!["add", "Buy", "milk"],
-        vec!["list"],
-        vec![],
-        vec!["done", "2"],
-        vec!["done", "two"],
-        vec!["remove"],
-        vec!["dance"],
-    ];
+//todo
 
-    for words in examples {
-        let args: Vec<String> = words.iter().map(|w| w.to_string()).collect();
-        println!("{:?} -> {:?}", words, parse_command(&args));
+// fn add_task(){
+
+// }
+
+// fn mark_done(){
+
+// }
+
+// fn remove_task(){
+
+// }
+
+// fn print_tasks(){
+
+// }
+
+
+fn main() {
+    let mut tasks = Vec::new();
+    add_task(&mut tasks, String::from("Buy milk"));
+    add_task(&mut tasks, String::from("Call grandma"));
+    add_task(&mut tasks, String::from("Learn Rust"));
+
+    mark_done(&mut tasks, 3).unwrap();
+    let removed = remove_task(&mut tasks, 1).unwrap();
+    println!("Removed: {}", removed.text);
+
+    if let Err(message) = mark_done(&mut tasks, 99) {
+        println!("Error: {message}");
     }
+
+    print_tasks(&tasks);
+   
 }
